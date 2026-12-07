@@ -1,0 +1,5 @@
+font-family = MesloLGL Nerd Font Mono
+font-size = 17
+theme = Ayu Mirage
+background-opacity = 1
+gtk-titlebar = false

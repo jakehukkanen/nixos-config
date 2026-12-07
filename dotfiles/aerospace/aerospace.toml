@@ -1,0 +1,116 @@
+config-version = 2
+
+start-at-login = true
+auto-reload-config = true
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+# Keep all 10 workspaces alive across monitors
+persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+
+# Workspace 1: float DAWs and their plugin windows (must sit before any [section] header)
+on-window-detected = [
+    { if = 'test %{app-bundle-id} = com.bitwig.studio || test %{app-bundle-id} = com.ableton.live || test %{app-bundle-id} = com.cockos.reaper || test %{app-bundle-id} = com.image-line.flstudio', run = ['layout floating', 'move-node-to-workspace 1'] },
+# Float League Client & Game Client
+    { if = 'test %{app-bundle-id} = com.riotgames.LeagueofLegends.LeagueClientUx || test %{app-bundle-id} = com.riotgames.LeagueofLegends.GameClient || test %{app-bundle-id} = com.riotgames.RiotGames.RiotClientServices', run = 'layout floating' },
+]
+
+# 1-5 on main monitor; 6-10 on secondary (falls back to main in clamshell/single-monitor)
+[workspace-to-monitor-force-assignment]
+1 = 'main'
+2 = 'main'
+3 = 'main'
+4 = 'main'
+5 = 'main'
+6 = ['secondary', 'main']
+7 = ['secondary', 'main']
+8 = ['secondary', 'main']
+9 = ['secondary', 'main']
+10 = ['secondary', 'main']
+
+[gaps]
+inner.horizontal = 0
+inner.vertical = 0
+outer.left = 0
+outer.bottom = 0
+outer.top = 0
+outer.right = 0
+
+# Assumes Caps Lock is remapped to ctrl-alt-cmd (without shift)
+[mode.main.binding]
+# Focus
+ctrl-alt-cmd-h = 'focus left'
+ctrl-alt-cmd-j = 'focus down'
+ctrl-alt-cmd-k = 'focus up'
+ctrl-alt-cmd-l = 'focus right'
+
+# Move windows
+ctrl-alt-cmd-shift-h = 'move left'
+ctrl-alt-cmd-shift-j = 'move down'
+ctrl-alt-cmd-shift-k = 'move up'
+ctrl-alt-cmd-shift-l = 'move right'
+
+# Layouts & resize
+ctrl-alt-cmd-slash = 'layout tiles horizontal vertical'
+ctrl-alt-cmd-shift-comma = 'layout accordion horizontal vertical'
+ctrl-alt-cmd-f = 'layout floating tiling'
+ctrl-alt-cmd-shift-f = 'fullscreen'
+ctrl-alt-cmd-minus = 'resize smart -50'
+ctrl-alt-cmd-equal = 'resize smart +50'
+
+# Join windows (master-stack creation)
+ctrl-alt-cmd-comma = 'join-with left'
+ctrl-alt-cmd-period = 'join-with right'
+
+# Switch workspaces (0 maps to 10)
+ctrl-alt-cmd-1 = 'workspace 1' # DAWs
+ctrl-alt-cmd-2 = 'workspace 2'
+ctrl-alt-cmd-3 = 'workspace 3'
+ctrl-alt-cmd-4 = 'workspace 4'
+ctrl-alt-cmd-5 = 'workspace 5'
+ctrl-alt-cmd-6 = 'workspace 6'
+ctrl-alt-cmd-7 = 'workspace 7'
+ctrl-alt-cmd-8 = 'workspace 8'
+ctrl-alt-cmd-9 = 'workspace 9'
+ctrl-alt-cmd-0 = 'workspace 10'
+
+# Move window to workspace
+ctrl-alt-cmd-shift-1 = 'move-node-to-workspace 1'
+ctrl-alt-cmd-shift-2 = 'move-node-to-workspace 2'
+ctrl-alt-cmd-shift-3 = 'move-node-to-workspace 3'
+ctrl-alt-cmd-shift-4 = 'move-node-to-workspace 4'
+ctrl-alt-cmd-shift-5 = 'move-node-to-workspace 5'
+ctrl-alt-cmd-shift-6 = 'move-node-to-workspace 6'
+ctrl-alt-cmd-shift-7 = 'move-node-to-workspace 7'
+ctrl-alt-cmd-shift-8 = 'move-node-to-workspace 8'
+ctrl-alt-cmd-shift-9 = 'move-node-to-workspace 9'
+ctrl-alt-cmd-shift-0 = 'move-node-to-workspace 10'
+
+# Back-and-forth & per-monitor next/prev (add '--empty no' after 'focused' to skip empty workspaces)
+ctrl-alt-cmd-tab = 'workspace-back-and-forth'
+ctrl-alt-cmd-left  = 'list-workspaces --monitor focused | workspace --wrap-around --stdin prev'
+ctrl-alt-cmd-right = 'list-workspaces --monitor focused | workspace --wrap-around --stdin next'
+
+# Move focused workspace to other monitor
+ctrl-alt-cmd-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+
+# Enter service mode
+ctrl-alt-cmd-shift-semicolon = 'mode service'
+
+# Move focused window to prev/next workspace on the current monitor (and follow it)
+ctrl-alt-cmd-shift-left  = 'list-workspaces --monitor focused | move-node-to-workspace --wrap-around --focus-follows-window --stdin prev'
+ctrl-alt-cmd-shift-right = 'list-workspaces --monitor focused | move-node-to-workspace --wrap-around --focus-follows-window --stdin next'
+
+[mode.service.binding]
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']
+f = ['layout floating tiling', 'mode main']
+backspace = ['close-all-windows-but-current', 'mode main']
+h = ['join-with left', 'mode main']
+j = ['join-with down', 'mode main']
+k = ['join-with up', 'mode main']
+l = ['join-with right', 'mode main']

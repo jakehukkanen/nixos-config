@@ -1,0 +1,25 @@
+# Nix build outputs & direnv
+result
+result-*
+.direnv/
+
+# Secrets & local planning/config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.crt
+*.secret
+LOCAL_*.md
+*_plan.md
+
+# OS & editor noise
+.DS_Store
+.AppleDouble
+._*
+.vscode/
+.idea/
+*.swp
+*~
