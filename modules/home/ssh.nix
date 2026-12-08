@@ -13,7 +13,13 @@
   programs.rex.enable = true;
 
   # Rex personal server daemon (Linux only; macOS runs via the Rex app)
-  services.rex.enable = lib.mkIf pkgs.stdenv.hostPlatform.isLinux true;
+  services.rex = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+    enable = true;
+    tailscale = {
+      enable = true;
+      hostname = "quasar-rex";
+    };
+  };
 
   # Standalone systemd user ssh-agent (Linux) — avoids GNOME Keyring / KWallet jank
   services.ssh-agent.enable = lib.mkIf pkgs.stdenv.hostPlatform.isLinux true;
