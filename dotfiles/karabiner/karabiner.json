@@ -22,7 +22,7 @@
                         ]
                     },
                     {
-                        "description": "Swap Command and Option on all keyboards EXCEPT internal",
+                        "description": "Swap Left Cmd/Opt on external keyboards and Right Cmd/Opt on internal keyboard",
                         "manipulators": [
                             {
                                 "conditions": [
@@ -56,7 +56,7 @@
                                 "conditions": [
                                     {
                                         "identifiers": [{ "is_built_in_keyboard": true }],
-                                        "type": "device_unless"
+                                        "type": "device_if"
                                     }
                                 ],
                                 "from": {
@@ -70,7 +70,7 @@
                                 "conditions": [
                                     {
                                         "identifiers": [{ "is_built_in_keyboard": true }],
-                                        "type": "device_unless"
+                                        "type": "device_if"
                                     }
                                 ],
                                 "from": {
@@ -83,103 +83,13 @@
                         ]
                     },
                     {
-                        "description": "Right Cmd shortcuts for ä, ö, €",
+                        "description": "Prevent Right Option + Space from triggering Option+Space hotkeys",
                         "manipulators": [
-                            {
-                                "from": {
-                                    "key_code": "q",
-                                    "modifiers": {
-                                        "mandatory": ["right_command", "shift"],
-                                        "optional": ["any"]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "u",
-                                        "modifiers": ["left_option"]
-                                    },
-                                    {
-                                        "key_code": "a",
-                                        "modifiers": ["left_shift"]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "from": {
-                                    "key_code": "q",
-                                    "modifiers": {
-                                        "mandatory": ["right_command"],
-                                        "optional": ["any"]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "u",
-                                        "modifiers": ["left_option"]
-                                    },
-                                    { "key_code": "a" }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "from": {
-                                    "key_code": "p",
-                                    "modifiers": {
-                                        "mandatory": ["right_command", "shift"],
-                                        "optional": ["any"]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "u",
-                                        "modifiers": ["left_option"]
-                                    },
-                                    {
-                                        "key_code": "o",
-                                        "modifiers": ["left_shift"]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "from": {
-                                    "key_code": "p",
-                                    "modifiers": {
-                                        "mandatory": ["right_command"],
-                                        "optional": ["any"]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "u",
-                                        "modifiers": ["left_option"]
-                                    },
-                                    { "key_code": "o" }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "from": {
-                                    "key_code": "e",
-                                    "modifiers": {
-                                        "mandatory": ["right_command"],
-                                        "optional": ["any"]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "2",
-                                        "modifiers": ["left_option", "left_shift"]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
                             {
                                 "from": {
                                     "key_code": "spacebar",
                                     "modifiers": {
-                                        "mandatory": ["right_command"],
+                                        "mandatory": ["right_option"],
                                         "optional": ["any"]
                                     }
                                 },
@@ -215,23 +125,6 @@
                 {
                     "identifiers": {
                         "is_keyboard": true,
-                        "product_id": 5648,
-                        "vendor_id": 4152
-                    },
-                    "simple_modifications": [
-                        {
-                            "from": { "key_code": "left_command" },
-                            "to": [{ "key_code": "left_option" }]
-                        },
-                        {
-                            "from": { "key_code": "left_option" },
-                            "to": [{ "key_code": "left_command" }]
-                        }
-                    ]
-                },
-                {
-                    "identifiers": {
-                        "is_keyboard": true,
                         "product_id": 326,
                         "vendor_id": 2131
                     },
@@ -260,14 +153,6 @@
                         {
                             "from": { "key_code": "grave_accent_and_tilde" },
                             "to": [{ "key_code": "escape" }]
-                        },
-                        {
-                            "from": { "key_code": "left_command" },
-                            "to": [{ "key_code": "left_option" }]
-                        },
-                        {
-                            "from": { "key_code": "left_option" },
-                            "to": [{ "key_code": "left_command" }]
                         }
                     ]
                 },

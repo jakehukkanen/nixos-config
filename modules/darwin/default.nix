@@ -69,6 +69,39 @@
       "com.apple.WindowManager" = {
         HideDesktop = 1;
       };
+      # Keep Japanese (Hiragana) enabled without built-in U.S. or Romaji;
+      # custom /Library/Keyboard Layouts/US-Finnish.keylayout is tracked separately by macOS TIS.
+      # Fall back to built-in U.S. for ASCII-only / SecureInput password fields.
+      "com.apple.HIToolbox" = {
+        AppleDefaultAsciiInputSource = {
+          InputSourceKind = "Keyboard Layout";
+          "KeyboardLayout ID" = 0;
+          "KeyboardLayout Name" = "U.S.";
+        };
+        AppleEnabledInputSources = [
+          {
+            "Bundle ID" = "com.apple.inputmethod.Kotoeri.RomajiTyping";
+            InputSourceKind = "Keyboard Input Method";
+          }
+          {
+            "Bundle ID" = "com.apple.inputmethod.Kotoeri.RomajiTyping";
+            "Input Mode" = "com.apple.inputmethod.Japanese";
+            InputSourceKind = "Input Mode";
+          }
+          {
+            "Bundle ID" = "com.apple.CharacterPaletteIM";
+            InputSourceKind = "Non Keyboard Input Method";
+          }
+          {
+            "Bundle ID" = "com.apple.PressAndHold";
+            InputSourceKind = "Non Keyboard Input Method";
+          }
+          {
+            "Bundle ID" = "com.apple.50onPaletteIM";
+            InputSourceKind = "Non Keyboard Input Method";
+          }
+        ];
+      };
     };
   };
 
@@ -157,4 +190,12 @@
       Xcode = 497799835;
     };
   };
+
+  # Install US (Finnish) keylayout as a real file (macOS HIToolbox ignores symlinks)
+  # and keep the login/FileVault input source menu visible.
+  system.activationScripts.postActivation.text = ''
+    /usr/bin/install -d -m 0755 "/Library/Keyboard Layouts"
+    /usr/bin/install -m 0644 ${../../dotfiles/keylayouts/US-Finnish.keylayout} "/Library/Keyboard Layouts/US-Finnish.keylayout"
+    /usr/bin/defaults write /Library/Preferences/com.apple.loginwindow showInputMenu -bool true
+  '';
 }
