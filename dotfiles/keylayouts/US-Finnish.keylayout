@@ -7,39 +7,31 @@
     <modifierMap id="commonModifiers" defaultIndex="0">
         <keyMapSelect mapIndex="0">
             <modifier keys="command?"/>
-            <modifier keys="option command?"/>
-            <modifier keys="rightOption command"/>
-            <modifier keys="option rightOption command?"/>
+            <modifier keys="anyOption command"/>
         </keyMapSelect>
         <keyMapSelect mapIndex="1">
             <modifier keys="anyShift command?"/>
-            <modifier keys="option anyShift command?"/>
-            <modifier keys="rightOption anyShift command"/>
-            <modifier keys="option rightOption anyShift command?"/>
+            <modifier keys="anyOption anyShift command"/>
         </keyMapSelect>
         <keyMapSelect mapIndex="2">
             <modifier keys="caps command?"/>
-            <modifier keys="option caps command?"/>
-            <modifier keys="rightOption caps command"/>
-            <modifier keys="option rightOption caps command?"/>
+            <modifier keys="anyOption caps command"/>
         </keyMapSelect>
         <keyMapSelect mapIndex="3">
             <modifier keys="anyShift caps command?"/>
-            <modifier keys="option anyShift caps command?"/>
-            <modifier keys="rightOption anyShift caps command"/>
-            <modifier keys="option rightOption anyShift caps command?"/>
+            <modifier keys="anyOption anyShift caps command"/>
         </keyMapSelect>
         <keyMapSelect mapIndex="4">
-            <modifier keys="rightOption"/>
+            <modifier keys="anyOption"/>
         </keyMapSelect>
         <keyMapSelect mapIndex="5">
-            <modifier keys="rightOption anyShift"/>
+            <modifier keys="anyOption anyShift"/>
         </keyMapSelect>
         <keyMapSelect mapIndex="6">
-            <modifier keys="rightOption caps"/>
+            <modifier keys="anyOption caps"/>
         </keyMapSelect>
         <keyMapSelect mapIndex="7">
-            <modifier keys="rightOption anyShift caps"/>
+            <modifier keys="anyOption anyShift caps"/>
         </keyMapSelect>
         <keyMapSelect mapIndex="8">
             <modifier keys="anyShift? caps? anyOption? command? anyControl"/>
