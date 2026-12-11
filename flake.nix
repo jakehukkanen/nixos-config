@@ -15,6 +15,12 @@
     };
 
     rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+
+    # Separate CachyOS-signed boot path for Easy Anti-Cheat v2 (see docs/ARCHITECTURE.md).
+    eac-nix = {
+      url = "github:jakehukkanen/eac-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -28,31 +34,58 @@
     }@inputs:
     let
       username = "jake";
+
+      # Shared by `quasar` and `nixos-eac` so both use identical host modules and locked inputs.
+      quasarModules = [
+        ./modules/shared/nix.nix
+        ./hosts/quasar
+        home-manager.nixosModules.home-manager
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.backupFileExtension = "hm-backup";
+          home-manager.extraSpecialArgs = { inherit inputs username; };
+          home-manager.users.${username} = {
+            imports = [
+              ./modules/home/common.nix
+              ./modules/home/ssh.nix
+              ./modules/home/dotfiles.nix
+              ./modules/home/linux-desktop.nix
+            ];
+          };
+        }
+      ];
+
+      mkQuasar =
+        extraModules:
+        nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = { inherit inputs username; };
+          modules = quasarModules ++ extraModules;
+        };
     in
     {
-      nixosConfigurations.quasar = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit inputs username; };
-        modules = [
-          ./modules/shared/nix.nix
-          ./hosts/quasar
-          home-manager.nixosModules.home-manager
+      nixosConfigurations.quasar = mkQuasar [
+        # Updater intentionally NOT enabled yet: EAC boot entry is deployed manually.
+        # To enable later: add `inputs.eac-nix.nixosModules.update` and set
+        # programs.eac-nix.update = { enable = true; flake = self.outPath; configuration = "nixos-eac"; };
+      ];
+
+      # Same host, booted via the CachyOS-signed kernel + loader for EAC games.
+      # Never `nixos-rebuild switch` this output; deploy with eac-nix-esp (see docs/ARCHITECTURE.md).
+      nixosConfigurations.nixos-eac = mkQuasar [
+        inputs.eac-nix.nixosModules.default
+        (
+          { lib, ... }:
           {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.backupFileExtension = "hm-backup";
-            home-manager.extraSpecialArgs = { inherit inputs username; };
-            home-manager.users.${username} = {
-              imports = [
-                ./modules/home/common.nix
-                ./modules/home/ssh.nix
-                ./modules/home/dotfiles.nix
-                ./modules/home/linux-desktop.nix
-              ];
-            };
+            programs.eac-nix.enable = true;
+            programs.eac-nix.nvidia.enable = true;
+            nixpkgs.config.nvidia.acceptLicense = true; # allowUnfree + 32-bit GL come from shared modules
+            # eac-nix manages its own boot entry; Limine only belongs to the ordinary output.
+            boot.loader.limine.enable = lib.mkForce false;
           }
-        ];
-      };
+        )
+      ];
 
       darwinConfigurations.mei = nix-darwin.lib.darwinSystem {
         system = "aarch64-darwin";

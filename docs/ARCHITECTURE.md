@@ -103,6 +103,34 @@ When you want to enforce UEFI Secure Boot:
    ```
 4. Reboot into UEFI/BIOS and enable **Secure Boot**.
 
+### Easy Anti-Cheat v2 via `eac-nix` (`nixos-eac` output)
+`flake.nix` defines a second output, `nixosConfigurations.nixos-eac`, built from the same `quasarModules` as `quasar` plus `inputs.eac-nix.nixosModules.default` (fork: `github:jakehukkanen/eac-nix`, following our `nixpkgs`). It boots the CachyOS-signed EAC kernel through CachyOS's signed systemd-boot, as a **second, separate UEFI entry** ("NixOS EAC Gaming") alongside Limine. Limine is force-disabled in that output only; `quasar` stays the default boot path.
+
+Status: **manual deployment**. The `eac-nix.nixosModules.update` module is deliberately *not* enabled. Upstream docs: `eac-nix/DEPLOYMENT.md`.
+
+Rules for agents:
+- Never run `nixos-rebuild switch/boot` on `.#nixos-eac`; its bootloader installer is intentionally disabled.
+- Do not use `boot.initrd.secrets` or `boot.extraModulePackages` in shared modules (eac-nix asserts against them).
+- Do not touch firmware trust (Secure Boot keys/db) or the ESP without explicit user approval.
+- Kernel-specific tweaks in `modules/nixos/boot.nix` (`ntsync`, `preempt=full`, ...) are tolerated to be absent/ignored in the EAC kernel; override with `lib.mkForce` in the `nixos-eac` block if evaluation breaks.
+- eac-nix targets `nixos-26.11`; we follow `nixos-unstable` first. If evaluation fails, fall back to separate stable `nixpkgs`/`home-manager` inputs for `quasar` and `nixos-eac` only.
+
+Manual deploy (after Secure Boot enrollment below), from this repo:
+```sh
+nix build --no-update-lock-file '.#nixosConfigurations.nixos-eac.config.system.build.toplevel' -o result-eac --max-jobs 1 --cores 2
+sudo ./result-eac/eac-nix-esp install /boot ./result-eac
+sudo efibootmgr --create-only --disk /dev/nvme0n1 --part 1 \
+  --label "NixOS EAC Gaming" --loader '\EFI\eac-nix\systemd-bootx64.efi'   # once; check disk/part with `findmnt /boot`
+```
+Re-run the build + `eac-nix-esp install` after bumping `flake.lock`. To play: firmware one-time boot menu → **NixOS EAC Gaming**, hold Space in the loader → **EAC Gaming**. Remove with `sudo eac-nix-esp remove /boot`. Install Epic's EAC service with its official installer.
+
+Secure Boot with both loaders: besides your sbctl keys, the firmware `db` must contain the **CachyOS EAC CA**. Verify its fingerprint first:
+```sh
+nix build --no-update-lock-file --inputs-from . 'eac-nix#ca' -o result-eac-ca
+openssl x509 -in result-eac-ca/cachyos-eac-ca.crt -noout -fingerprint -sha256   # 2D:EC:B6:43:...:E8:36:AD
+```
+Enroll per <https://wiki.cachyos.org/configuration/easy_anti_cheat/#if-you-already-use-secure-boot> or by appending `cachyos-eac-ca.der` to `db` in firmware setup. Keep `--microsoft` keys enrolled (GPU option ROMs).
+
 ### Onboard MacBook (`mei`) with `nix-darwin`
 1. Install **upstream Nix** on `mei` (not Determinate Nix, which conflicts with `nix-darwin`'s native Nix management).
 2. Install Homebrew (`/opt/homebrew`) and sign in to the Mac App Store (for `masApps`).
