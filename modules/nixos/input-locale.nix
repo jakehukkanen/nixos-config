@@ -89,17 +89,26 @@
     };
   };
 
-  # Key remaps scoped strictly to Topre REALFORCE 87 US (0853:0146).
+  # Key remaps scoped strictly to specific physical keyboards.
   # Never use ids = [ "*" ], which would also remap virtual Sunshine/Moonlight keyboards.
   services.keyd = {
     enable = true;
-    keyboards.realforce = {
-      ids = [ "0853:0146" ];
-      settings.main = {
-        escape = "grave";
-        grave = "escape";
-        capslock = "leftcontrol";
-        leftcontrol = "capslock";
+    keyboards = {
+      realforce = {
+        ids = [ "0853:0146" ];
+        settings.main = {
+          escape = "grave";
+          grave = "escape";
+          capslock = "leftcontrol";
+          leftcontrol = "capslock";
+        };
+      };
+      apex-pro = {
+        ids = [ "1038:1610" ];
+        settings.main = {
+          escape = "grave";
+          grave = "escape";
+        };
       };
     };
   };
