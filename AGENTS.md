@@ -18,6 +18,8 @@ Before making structural changes to this repository, read [`docs/ARCHITECTURE.md
    - Do **not** manage `~/.config/nvim` via Home Manager — it is a standalone Git clone of `https://github.com/jakehukkanen/nvim`.
 9. **Never commit secrets:** Private SSH keys, Tailscale auth keys, and `/var/lib/sbctl` signing keys stay outside this repo.
 
+10. **EAC boot output:** `nixosConfigurations.nixos-eac` (eac-nix, manual deployment, never `switch` it, no firmware/ESP changes without approval) is documented in the "Easy Anti-Cheat v2" playbook of [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Read it before touching boot, NVIDIA, or `flake.nix` inputs.
+
 ## Git & GitHub Workflow
 
 - **Branches:** Develop changes on topic branches (`feat/<slug>`, `fix/<slug>`). Do not push directly to or merge into `main` without explicit user approval.

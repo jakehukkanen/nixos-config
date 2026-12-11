@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "eac-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-quasar"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796668676,
+        "narHash": "sha256-vtgqyQxkGS+X3nV6FJuON2qEhSU7SLkwAp9SskKToRA=",
+        "owner": "jakehukkanen",
+        "repo": "eac-nix",
+        "rev": "e2edd51fffec51f2be5f058e770aa7e9e2934ce0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jakehukkanen",
+        "repo": "eac-nix",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -16,6 +36,27 @@
       },
       "original": {
         "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "home-manager-quasar": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-quasar"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796789813,
+        "narHash": "sha256-xM7h7yqLkcKaEeRxS8BCQp1h+CJFV/e7UpSgYVuA8jc=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "2020811f261f0a8257e5da64fcff740fb11e6b2e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "release-26.11",
         "repo": "home-manager",
         "type": "github"
       }
@@ -56,6 +97,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-quasar": {
+      "locked": {
+        "lastModified": 1796759870,
+        "narHash": "sha256-VOpY2+ZkjM73wWLzA8h/wH6K6oCNd0xkPz/pTEQ4uPE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "4d32be5ef474bfdd57d7074c70e61e1f029b62af",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1789632929,
@@ -86,9 +143,12 @@
     },
     "root": {
       "inputs": {
+        "eac-nix": "eac-nix",
         "home-manager": "home-manager",
+        "home-manager-quasar": "home-manager-quasar",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-quasar": "nixpkgs-quasar",
         "rex": "rex"
       }
     }
