@@ -1,7 +1,11 @@
-{ pkgs, ... }: {
+{ inputs, pkgs, ... }:
+let
+  unstablePkgs = inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in
+{
   home.packages = with pkgs; [
     ghostty
-    firefox # floorp-bin was removed from nixos-26.11
+    unstablePkgs.floorp-bin
     antigravity-hub
   ];
 
