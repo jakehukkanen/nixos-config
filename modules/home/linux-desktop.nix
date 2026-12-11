@@ -1,7 +1,7 @@
 { pkgs, ... }: {
   home.packages = with pkgs; [
     ghostty
-    floorp-bin
+    firefox # floorp-bin was removed from nixos-26.11
     antigravity-hub
   ];
 

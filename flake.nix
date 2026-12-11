@@ -9,6 +9,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # `quasar` and `nixos-eac` track NixOS 26.11 (what eac-nix targets); `mei` stays on unstable.
+    nixpkgs-quasar.url = "github:NixOS/nixpkgs/nixos-26.11";
+
+    home-manager-quasar = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs-quasar";
+    };
+
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -19,7 +27,7 @@
     # Separate CachyOS-signed boot path for Easy Anti-Cheat v2 (see docs/ARCHITECTURE.md).
     eac-nix = {
       url = "github:jakehukkanen/eac-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-quasar";
     };
   };
 
@@ -28,6 +36,8 @@
       self,
       nixpkgs,
       home-manager,
+      nixpkgs-quasar,
+      home-manager-quasar,
       nix-darwin,
       rex,
       ...
@@ -39,7 +49,7 @@
       quasarModules = [
         ./modules/shared/nix.nix
         ./hosts/quasar
-        home-manager.nixosModules.home-manager
+        home-manager-quasar.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
@@ -58,7 +68,7 @@
 
       mkQuasar =
         extraModules:
-        nixpkgs.lib.nixosSystem {
+        nixpkgs-quasar.lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = { inherit inputs username; };
           modules = quasarModules ++ extraModules;

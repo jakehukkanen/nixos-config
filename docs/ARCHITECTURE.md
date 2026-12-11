@@ -22,7 +22,7 @@
 │   ├── nixos/
 │   │   ├── boot.nix                 # Limine + sbctl Secure Boot, kernel params, fstrim, zram, Nix GC
 │   │   ├── nvidia.nix               # Nvidia open module, modesetting, 32-bit GL, container toolkit
-│   │   ├── desktop.nix              # KDE Plasma 6.7 (unstable), SDDM Wayland autologin, no-sleep, Flatpak
+│   │   ├── desktop.nix              # KDE Plasma, SDDM Wayland autologin, no-sleep, Flatpak
 │   │   ├── gaming.nix               # Steam, Gamemode, Sunshine (KMS capSysAdmin + CUDA/NVENC)
 │   │   ├── audio.nix                # PipeWire (ALSA 32-bit, Pulse, pw-jack), RTKit, @audio PAM, LV2/VST3
 │   │   ├── input-locale.nix         # Helsinki TZ, CJK fonts, Fcitx5+Mozc-UT, us_fi XKB, Realforce keyd
@@ -51,9 +51,9 @@
 
 ## Key Design Decisions
 
-### Why `nixos-unstable` + Default Kernel
-- Tracks upstream `nixos-unstable` for **KDE Plasma 6.7** (including the Oxygen theme) and fresh LSP/tooling versions.
-- Uses the default `nixos-unstable` kernel (not `linuxPackages_latest`) so `hardware.nvidia` stays tested and binary-cached by Hydra while still providing kernel `ntsync`.
+### Why `nixos-26.11` (quasar) / `nixos-unstable` (mei) + Default Kernel
+- `quasar` and `nixos-eac` track `nixos-26.11` (the release eac-nix targets, still current KDE Plasma); `mei` tracks `nixos-unstable` for fresh LSP/tooling versions.
+- Uses the default release kernel (not `linuxPackages_latest`) so `hardware.nvidia` stays tested and binary-cached by Hydra while still providing kernel `ntsync`.
 
 ### Why `modules/shared/nix.nix` Is Minimal
 The NixOS/nix-darwin module system checks option *names* across all imported modules even inside `lib.mkIf`. Therefore:
@@ -104,7 +104,7 @@ When you want to enforce UEFI Secure Boot:
 4. Reboot into UEFI/BIOS and enable **Secure Boot**.
 
 ### Easy Anti-Cheat v2 via `eac-nix` (`nixos-eac` output)
-`flake.nix` defines a second output, `nixosConfigurations.nixos-eac`, built from the same `quasarModules` as `quasar` plus `inputs.eac-nix.nixosModules.default` (fork: `github:jakehukkanen/eac-nix`, following our `nixpkgs`). It boots the CachyOS-signed EAC kernel through CachyOS's signed systemd-boot, as a **second, separate UEFI entry** ("NixOS EAC Gaming") alongside Limine. Limine is force-disabled in that output only; `quasar` stays the default boot path.
+`flake.nix` defines a second output, `nixosConfigurations.nixos-eac`, built from the same `quasarModules` as `quasar` plus `inputs.eac-nix.nixosModules.default` (fork: `github:jakehukkanen/eac-nix`, following `nixpkgs-quasar`). It boots the CachyOS-signed EAC kernel through CachyOS's signed systemd-boot, as a **second, separate UEFI entry** ("NixOS EAC Gaming") alongside Limine. Limine is force-disabled in that output only; `quasar` stays the default boot path.
 
 Status: **manual deployment**. The `eac-nix.nixosModules.update` module is deliberately *not* enabled. Upstream docs: `eac-nix/DEPLOYMENT.md`.
 
@@ -113,7 +113,7 @@ Rules for agents:
 - Do not use `boot.initrd.secrets` or `boot.extraModulePackages` in shared modules (eac-nix asserts against them).
 - Do not touch firmware trust (Secure Boot keys/db) or the ESP without explicit user approval.
 - Kernel-specific tweaks in `modules/nixos/boot.nix` (`ntsync`, `preempt=full`, ...) are tolerated to be absent/ignored in the EAC kernel; override with `lib.mkForce` in the `nixos-eac` block if evaluation breaks.
-- eac-nix targets `nixos-26.11`; we follow `nixos-unstable` first. If evaluation fails, fall back to separate stable `nixpkgs`/`home-manager` inputs for `quasar` and `nixos-eac` only.
+- `quasar` and `nixos-eac` use the `nixpkgs-quasar` (`nixos-26.11`) and `home-manager-quasar` (`release-26.11`) inputs, which eac-nix follows. `mei` keeps `nixpkgs`/`home-manager` on `nixos-unstable`. Keep the two NixOS outputs on the same inputs.
 
 Manual deploy (after Secure Boot enrollment below), from this repo:
 ```sh
