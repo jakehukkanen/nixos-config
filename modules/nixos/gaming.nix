@@ -11,6 +11,7 @@
   environment.systemPackages = with pkgs; [
     lutris
     heroic
+    osu-lazer-bin
   ];
 
   # Sunshine with direct Wayland DRM/KMS capture (capSysAdmin avoids desktop portal prompts)

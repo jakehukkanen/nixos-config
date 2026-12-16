@@ -5,7 +5,6 @@ in
 {
   home.packages = with pkgs; [
     ghostty
-    unstablePkgs.floorp-bin
     antigravity-hub
   ];
 
