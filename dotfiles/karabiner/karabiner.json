@@ -4,7 +4,7 @@
             "complex_modifications": {
                 "rules": [
                     {
-                        "description": "Logical Caps Lock to Ctrl+Opt+Cmd",
+                        "description": "Logical Caps Lock: tap for Caps Lock, hold for Ctrl+Opt+Cmd",
                         "manipulators": [
                             {
                                 "from": {
@@ -17,6 +17,10 @@
                                         "modifiers": ["left_option", "left_command"]
                                     }
                                 ],
+                                "to_if_alone": [
+                                    { "key_code": "caps_lock", "hold_down_milliseconds": 200 }
+                                ],
+                                "parameters": { "basic.to_if_alone_timeout_milliseconds": 250 },
                                 "type": "basic"
                             }
                         ]
