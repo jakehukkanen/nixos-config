@@ -33,6 +33,8 @@ in
       ffmpeg
 
       # Daily: Python, Rust, Shell
+      python3
+      uv
       basedpyright
       ruff
       rust-analyzer
